@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PulseTalk | Login</title>
+
+    <!-- Correct Django static CSS linking -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-body">
+
+<div class="auth-card">
+    <h1>PulseTalk</h1>
+    <p class="tagline">Feel the conversation in real-time</p>
+
+    <!-- Display error messages if login fails -->
+    {% if error %}
+        <p style="color: red; margin-bottom: 10px;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="auth-links">
+        <!-- Fixed Django URLs -->
+        
+        <a href="{% url 'register' %}">Create an account</a>
+    </div>
+</div>
+
+</body>
+</html>

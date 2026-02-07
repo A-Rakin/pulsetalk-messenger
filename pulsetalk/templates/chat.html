@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PulseTalk | Chat</title>
+    <!-- Static CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Pass current user email to JS -->
+    <script>
+        const CURRENT_USER_EMAIL = "{{ request.user.email }}";
+    </script>
+</head>
+
+<body class="chat-body">
+
+    <!-- Sidebar with users -->
+    <div class="sidebar">
+        <h2>PulseTalk</h2>
+
+        <!-- Example of dynamic users (later populate from backend) -->
+        {% for user in users %}
+        <div class="user">
+            {% if user.is_online %}
+            <span class="status online"></span>
+            <p>{{ user.username }}</p>
+            {% else %}
+            <span class="status offline"></span>
+            <p>{{ user.username }} ({{ user.last_seen|timesince }} ago)</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Chat area -->
+    <div class="chat-area">
+        <div class="chat-header">
+            <h3 id="chat-with">Select a user</h3>
+            <span class="online-text" id="online-status">Offline</span>
+        </div>
+
+        <div class="messages" id="messages">
+            <!-- Messages will be injected here via JS/WebSocket -->
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+            <button id="sendBtn">Send</button>
+        </div>
+    </div>
+
+    <!-- Static JS -->
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+
+</html>

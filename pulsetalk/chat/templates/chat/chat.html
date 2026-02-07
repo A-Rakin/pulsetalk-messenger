@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PulseTalk | Chat</title>
+    <!-- Static CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="chat-body">
+
+    <!-- Sidebar with users -->
+    <div class="sidebar">
+        <h2>PulseTalk</h2>
+        <p>Logged in as: {{ request.user.email }}</p>
+        <hr>
+        {% for user in users %}
+        <div class="user {% if selected_user and selected_user.id == user.id %}active{% endif %}">
+            {% if user.is_online %}
+            <span class="status online"></span>
+            {% else %}
+            <span class="status offline"></span>
+            {% endif %}
+            <p><a href="{% url 'chat' user.id %}">{{ user.email }}</a></p>
+        </div>
+        {% empty %}
+        <p>No other users found.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Chat area -->
+    <div class="chat-area">
+        <div class="chat-header">
+            <h3 id="chat-with">
+                {% if selected_user %}
+                Chat with {{ selected_user.email }}
+                {% else %}
+                Select a user
+                {% endif %}
+            </h3>
+            <span class="online-text" id="online-status">
+                {% if selected_user %}
+                    {% if selected_user.is_online %}Online{% else %}Offline{% endif %}
+                {% else %}
+                    Offline
+                {% endif %}
+            </span>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages" id="messages">
+            {% if messages %}
+                {% for msg in messages %}
+                <div class="message {% if msg.sender == request.user %}sent{% else %}received{% endif %}">
+                    {{ msg.content }}
+                    <span class="timestamp">{{ msg.timestamp|date:"H:i" }}</span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="no-messages">No messages yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Chat input -->
+        <div class="chat-input">
+            {% if selected_user %}
+            <form method="POST" action="{% url 'send_message' selected_user.id %}">
+                {% csrf_token %}
+                <input type="text" name="message" id="messageInput" placeholder="Type a message..." autocomplete="off" required>
+                <button type="submit">Send</button>
+            </form>
+            {% else %}
+            <input type="text" placeholder="Select a user to start chatting..." disabled>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
