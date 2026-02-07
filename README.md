@@ -32,17 +32,17 @@ Backend: Django 6
 Installation 💻
 
 Clone the repository:
-
+```bash
 git clone https://github.com/yourusername/PulseTalk.git
 cd PulseTalk
-
+```
 
 Create and activate a virtual environment:
-
+```bash
 python -m venv venv
 # Windows
 venv\Scripts\activate
-
+```
 Install dependencies:
 
  pip install -r requirements.txt
@@ -53,22 +53,24 @@ Apply migrations:
 ```bash
 python manage.py makemigrations
 python manage.py migrate
-
+```
 
 Create a superuser (optional, for admin):
 
 ```bash
 python manage.py createsuperuser
-
+```
 
 Run the server:
-
+```bash
 python manage.py runserver
-
+```
 
 Visit the app:
+```bash
 Open http://127.0.0.1:8000
- in your browser.
+```
+in your browser.
 
 Usage 🚀
 
