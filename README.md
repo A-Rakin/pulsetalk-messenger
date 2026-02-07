@@ -23,11 +23,11 @@ Tech Stack 🛠️
 
 Backend: Django 6
 
-Database: SQLite (default; can switch to PostgreSQL)
+ Database: SQLite (default; can switch to PostgreSQL)
 
-Frontend: HTML, CSS, JavaScript
+ Frontend: HTML, CSS, JavaScript
 
-Authentication: Django's built-in auth system
+ Authentication: Django's built-in auth system
 
 Installation 💻
 
@@ -42,23 +42,22 @@ Create and activate a virtual environment:
 python -m venv venv
 # Windows
 venv\Scripts\activate
-# macOS/Linux
-source venv/bin/activate
-
 
 Install dependencies:
 
-pip install -r requirements.txt
+ pip install -r requirements.txt
 
 
 Apply migrations:
 
+```bash
 python manage.py makemigrations
 python manage.py migrate
 
 
 Create a superuser (optional, for admin):
 
+```bash
 python manage.py createsuperuser
 
 
