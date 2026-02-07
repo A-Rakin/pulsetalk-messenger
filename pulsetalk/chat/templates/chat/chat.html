@@ -14,7 +14,8 @@
     <!-- Sidebar with users -->
     <div class="sidebar">
         <h2>PulseTalk</h2>
-        <p>Logged in as: {{ request.user.email }}</p>
+        <p>Logged in as: {{ request.user.username }}</p>
+
         <hr>
         {% for user in users %}
         <div class="user {% if selected_user and selected_user.id == user.id %}active{% endif %}">

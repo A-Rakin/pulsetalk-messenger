@@ -9,17 +9,22 @@ User = get_user_model()
 def register_view(request):
     if request.method == 'POST':
         email = request.POST.get('email')
+        username = request.POST.get('username')
         password = request.POST.get('password')
 
-        # Check if user already exists
         if User.objects.filter(email=email).exists():
             messages.error(request, "Email already registered")
             return render(request, 'accounts/register.html')
 
-        # Create user and set as active immediately
-        user = User.objects.create_user(email=email, password=password)
-        user.is_active = True
-        user.save()
+        if User.objects.filter(username=username).exists():
+            messages.error(request, "Username already taken")
+            return render(request, 'accounts/register.html')
+
+        user = User.objects.create_user(
+            email=email,
+            password=password,
+            username=username
+        )
 
         messages.success(request, "Registration successful! You can now login.")
         return redirect('login')
